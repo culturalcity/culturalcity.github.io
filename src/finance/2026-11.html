@@ -1,0 +1,577 @@
+---
+layout: finance.njk
+viz: true
+permalink: /finance/2026-11.html
+title: 2026年11月 財務月報
+date: 2026-11-30
+draft: true
+eleventyExcludeFromCollections: true
+summary: '本期損益 −23,486 元（B4 導水角鐵 24,500、發電機電瓶 11,000；外牆清洗款 285,000 尚未入帳）'
+---
+<div class="header">
+  <div class="header-row">
+    <div>
+      <h1>閱大安・財務月報分析</h1>
+      <div class="period">2026年11月 ／ 2026-11-01 ～ 2026-11-30</div>
+    </div>
+    <div class="header-right">
+      繁體中文 ／ 新台幣 NTD<br>
+      內部審閱版（尚待簽核）
+    </div>
+  </div>
+</div>
+
+
+<div class="tabs no-print">
+  <div class="tab active" onclick="sw('overview')">📊 總覽</div>
+  <div class="tab" onclick="sw('mom')">📈 環比分析</div>
+  <div class="tab" onclick="sw('yoy')">📅 同比分析</div>
+  <div class="tab" onclick="sw('bs')">🏦 資產負債</div>
+  <div class="tab" onclick="sw('summary')">📋 財務總結</div>
+</div>
+
+<div class="main">
+
+<div style="margin:0 0 var(--sp-24);padding:var(--sp-12) var(--sp-16);background:var(--warn-bg);border:1px solid var(--warn-line);border-left:4px solid var(--warn);border-radius:var(--radius);font-size:var(--fs-text);line-height:var(--lh-text);color:var(--warn)">
+  🔍 <strong>內部審閱版・尚待簽核</strong>——本頁僅供管理委員會內部瀏覽（不在網站列表顯示），
+  數字以簽核完成之正式報表為準；簽核完成後將正式發布並列入財務月報列表。
+</div>
+
+<!-- ══ TAB: 總覽 ══ -->
+<div id="tab-overview" class="tab-content active">
+
+  <div class="kpi-row">
+    <div class="kpi-card r">
+      <div class="kpi-title">本月損益</div>
+      <div class="kpi-val neg">−23,486</div>
+      <div class="badge dn">▼ 較上月 −30,145（轉為虧損）</div>
+    </div>
+    <div class="kpi-card b">
+      <div class="kpi-title">總收入</div>
+      <div class="kpi-val">429,481</div>
+      <div class="badge nt">≈ +791 (+0.2%)</div>
+    </div>
+    <div class="kpi-card r">
+      <div class="kpi-title">總支出</div>
+      <div class="kpi-val">452,967</div>
+      <div class="badge dn">▲ 增加 7.3%</div>
+    </div>
+    <div class="kpi-card gd">
+      <div class="kpi-title">現金+存款</div>
+      <div class="kpi-val">6,511,695</div>
+      <div class="badge nt">≈ +0.1%（同比 +1.8%）</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <div class="ph">本月收入結構 <span class="tag">2026/11</span></div>
+      <div class="pb"><div class="ch"><canvas id="pie-income"></canvas></div></div>
+    </div>
+    <div class="panel">
+      <div class="ph">本月支出結構 <span class="tag">2026/11</span></div>
+      <div class="pb"><div class="ch"><canvas id="pie-expense"></canvas></div></div>
+    </div>
+  </div>
+
+  <div class="panel mb">
+    <div class="ph">三期損益對比（2025/11 同期・2026/10 上月・2026/11 本月）</div>
+    <div class="pb"><div class="ch"><canvas id="bar-3period"></canvas></div></div>
+  </div>
+
+  <div class="panel mb">
+    <div class="ph">現金及存款餘額趨勢</div>
+    <div class="pb"><div class="ch-sm"><canvas id="line-cash"></canvas></div></div>
+  </div>
+</div>
+
+<!-- ══ TAB: 環比 ══ -->
+<div id="tab-mom" class="tab-content">
+
+  <div class="kpi-row">
+    <div class="kpi-card r">
+      <div class="kpi-title">損益環比</div>
+      <div class="kpi-val neg">−23,486</div>
+      <div class="badge dn">▼ −30,145（轉為虧損）</div>
+    </div>
+    <div class="kpi-card b">
+      <div class="kpi-title">收入環比</div>
+      <div class="kpi-val">429,481</div>
+      <div class="badge nt">≈ +791 (+0.2%)</div>
+    </div>
+    <div class="kpi-card r">
+      <div class="kpi-title">支出環比</div>
+      <div class="kpi-val">452,967</div>
+      <div class="badge dn">▲ 多支出 30,936 (+7.3%)</div>
+    </div>
+    <div class="kpi-card gd">
+      <div class="kpi-title">現金+存款</div>
+      <div class="kpi-val">6,511,695</div>
+      <div class="badge nt">▲ +5,360 (+0.1%)</div>
+    </div>
+  </div>
+
+  <div class="sl">損益表環比明細</div>
+  <div class="grid2">
+    <div class="panel">
+      <div class="ph">收入項目環比 <span class="tag">MoM</span></div>
+      <div class="pb">
+        <table>
+          <thead><tr><th>科目</th><th>2026/10</th><th>2026/11</th><th>差異</th><th>環比</th></tr></thead>
+          <tbody>
+            <tr><td>管理費收入</td><td>377,419</td><td>377,419</td><td class="dz">0</td><td class="dz">—</td></tr>
+            <tr><td>平面車位清潔費</td><td>39,200</td><td>39,200</td><td class="dz">0</td><td class="dz">—</td></tr>
+            <tr><td>充電樁收入</td><td>1,800</td><td>1,750</td><td class="dn2">−50</td><td class="dn2">▼ −2.8%</td></tr>
+            <tr><td>充電樁電費收入</td><td>3,779</td><td>4,490</td><td class="dp">+711</td><td class="dp">▲ +18.8%</td></tr>
+            <tr><td>機車清潔費</td><td>3,000</td><td>2,800</td><td class="dn2">−200</td><td class="dn2">▼ −6.7%</td></tr>
+            <tr><td>利息收入</td><td>3,072</td><td>3,822</td><td class="dp">+750</td><td class="dp">▲ +24.4%</td></tr>
+            <tr><td>磁扣收入</td><td>400</td><td>—</td><td class="dn2">−400</td><td class="dn2">消除</td></tr>
+            <tr><td>影印收入</td><td>20</td><td>—</td><td class="dn2">−20</td><td class="dn2">消除</td></tr>
+            <tr class="tot"><td>收入合計</td><td>428,690</td><td>429,481</td><td class="dz">+791</td><td class="dz">≈ +0.2%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="ph">支出項目環比 <span class="tag">MoM</span></div>
+      <div class="pb">
+        <table>
+          <thead><tr><th>科目</th><th>2026/10</th><th>2026/11</th><th>差異</th><th>環比</th></tr></thead>
+          <tbody>
+            <tr><td>保全服務費</td><td>189,000</td><td>189,000</td><td class="dz">0</td><td class="dz">—</td></tr>
+            <tr><td>管理服務費</td><td>126,000</td><td>126,000</td><td class="dz">0</td><td class="dz">—</td></tr>
+            <tr><td>電梯維護費</td><td>12,870</td><td>12,870</td><td class="dz">0</td><td class="dz">—</td></tr>
+            <tr><td>垃圾清運費</td><td>10,500</td><td>10,500</td><td class="dz">0</td><td class="dz">—</td></tr>
+            <tr><td>機電保養費</td><td>4,600</td><td>4,600</td><td class="dz">0</td><td class="dz">—</td></tr>
+            <tr><td>園藝維護費</td><td>7,500</td><td>—</td><td class="dp">−7,500</td><td class="dp">本月無此筆</td></tr>
+            <tr><td>公共電費</td><td>5,353</td><td>4,027</td><td class="dp">−1,326</td><td class="dp">▼ −24.8%</td></tr>
+            <tr><td>公共水費</td><td>—</td><td>1,059</td><td class="dn2">+1,059</td><td class="dn2">雙月週期</td></tr>
+            <tr><td>社區維護</td><td>—</td><td>11,000</td><td class="dn2">+11,000</td><td class="dn2">新增</td></tr>
+            <tr><td>修繕費</td><td>—</td><td>24,500</td><td class="dn2">+24,500</td><td class="dn2">新增</td></tr>
+            <tr><td>電信費</td><td>1,017</td><td>1,027</td><td class="dn2">+10</td><td class="dn2">▲ +1.0%</td></tr>
+            <tr><td>清潔用品</td><td>3,925</td><td>—</td><td class="dp">−3,925</td><td class="dp">消除</td></tr>
+            <tr><td>文具用品</td><td>168</td><td>4,725</td><td class="dn2">+4,557</td><td class="dn2">▲ +2712.5%</td></tr>
+            <tr><td>雜項支出</td><td>668</td><td>2,126</td><td class="dn2">+1,458</td><td class="dn2">▲ +218.3%</td></tr>
+            <tr><td>手續費</td><td>430</td><td>420</td><td class="dp">−10</td><td class="dp">▼ −2.3%</td></tr>
+            <tr><td>機電耗材</td><td>—</td><td>1,113</td><td class="dn2">+1,113</td><td class="dn2">新增</td></tr>
+            <tr><td>維修基金提撥</td><td>60,000</td><td>60,000</td><td class="dz">0</td><td class="dz">—</td></tr>
+            <tr class="tot"><td>支出合計</td><td>422,031</td><td>452,967</td><td class="dn2">+30,936</td><td class="dn2">▲ +7.3%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel mb">
+    <div class="ph">收支環比視覺化</div>
+    <div class="pb"><div class="ch"><canvas id="mom-bar"></canvas></div></div>
+  </div>
+
+  <div class="sl">說明</div>
+  <div class="panel mb">
+    <div class="pb" style="font-size:var(--fs-text);line-height:var(--lh-loose);color:var(--wg11)">
+      <p>• <strong>本月損益 −23,486 元（較上月 −30,145 元）</strong>：虧損來自兩筆非每月發生的支出——B4 消防室導水角鐵施工 24,500 元、發電機電瓶更換 11,000 元，合計 35,500 元。</p>
+      <p>• <strong>排除這兩筆後約 +12,014 元</strong>：看起來高於每月常態餘裕約 7,000～8,000 元，是因為本月沒有園藝維護費 7,500 元，不代表常態餘裕提高。</p>
+      <p>• <strong>修繕費 24,500 元</strong>：信盛工程施作 B4 消防室內導水角鐵，社區試水確認無滲漏後付款。</p>
+      <p>• <strong>社區維護 11,000 元</strong>：太古機電更換緊急發電機電瓶 2 顆，屬週期性更換，不是故障維修。</p>
+      <p>• <strong>園藝維護費本月無此筆</strong>：園藝費並非每月都有，去年 11 月同樣沒有這筆支出。</p>
+      <p>• <strong>公共電費 4,027 元（環比 −24.8%）</strong>：本月只有 B3 公共電動車充電座一筆（計費期間 2026/09/11～10/13）。B1 充電座與 B1 電信室每兩個月出帳一次，上月已付。住戶充電電費隨管理費收回，與本月帳單不同期，不逐月對比。</p>
+      <p>• <strong>公共水費 1,059 元</strong>：雙月帳單，計費期間 2026/08/27～10/28。</p>
+      <p>• <strong>文具用品 4,725 元、雜項支出 2,126 元、機電耗材 1,113 元</strong>：碳粉三支 4,725 元；22 吋螢幕 1,988 元與跑步機潤滑油 138 元；延時電驛三組 1,113 元，皆以物業零用金支付。</p>
+      <p>• <strong>收入端 +791 元</strong>：核心收入（管理費 377,419、車位清潔費 39,200）不變；增項為利息 +750、充電樁電費收入 +711；減項為磁扣 −400、機車清潔費 −200、充電樁收入 −50、影印 −20。利息增加主要在公共基金戶：10 月轉存 65 萬定存後，該戶利息由 363 元增為 1,063 元。</p>
+      <p>• <strong>外牆清洗款 285,000 元（含稅，第五屆第二次管委會決議）尚未入帳</strong>：工程於 11 月施作，截至 11 月底款項未支付，帳上也未列應付帳款，因此本月損益與期末餘額都不含這筆。入帳當月會出現大額虧損，屬預定支出。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TAB: 同比 ══ -->
+<div id="tab-yoy" class="tab-content">
+
+  <div class="kpi-row">
+    <div class="kpi-card r">
+      <div class="kpi-title">損益同比</div>
+      <div class="kpi-val neg">−23,486</div>
+      <div class="badge dn">▼ −6,886（去年同期 −16,600）</div>
+    </div>
+    <div class="kpi-card b">
+      <div class="kpi-title">收入同比</div>
+      <div class="kpi-val">429,481</div>
+      <div class="badge up">▲ +4,859 (+1.1%)</div>
+    </div>
+    <div class="kpi-card r">
+      <div class="kpi-title">支出同比</div>
+      <div class="kpi-val">452,967</div>
+      <div class="badge dn">▲ 多支出 11,745 (+2.7%)</div>
+    </div>
+    <div class="kpi-card gd">
+      <div class="kpi-title">業主權益同比</div>
+      <div class="kpi-val">6,337,042</div>
+      <div class="badge up">▲ +608,865 (+10.6%)</div>
+    </div>
+  </div>
+
+  <div class="sl">損益表同比明細</div>
+  <div class="grid2">
+    <div class="panel">
+      <div class="ph">收入項目同比 <span class="tag b">YoY</span></div>
+      <div class="pb">
+        <table>
+          <thead><tr><th>科目</th><th>2025/11</th><th>2026/11</th><th>差異</th><th>同比</th></tr></thead>
+          <tbody>
+            <tr><td>管理費收入</td><td>377,419</td><td>377,419</td><td class="dz">0</td><td class="dz">—</td></tr>
+            <tr><td>平面車位清潔費</td><td>39,200</td><td>39,200</td><td class="dz">0</td><td class="dz">—</td></tr>
+            <tr><td>充電樁收入</td><td>1,650</td><td>1,750</td><td class="dp">+100</td><td class="dp">▲ +6.1%</td></tr>
+            <tr><td>充電樁電費收入</td><td>—</td><td>4,490</td><td class="dp">+4,490</td><td class="dp">新增</td></tr>
+            <tr><td>機車清潔費</td><td>3,200</td><td>2,800</td><td class="dn2">−400</td><td class="dn2">▼ −12.5%</td></tr>
+            <tr><td>利息收入</td><td>3,153</td><td>3,822</td><td class="dp">+669</td><td class="dp">▲ +21.2%</td></tr>
+            <tr class="tot"><td>收入合計</td><td>424,622</td><td>429,481</td><td class="dp">+4,859</td><td class="dp">▲ +1.1%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="ph">支出項目同比 <span class="tag b">YoY</span></div>
+      <div class="pb">
+        <table>
+          <thead><tr><th>科目</th><th>2025/11</th><th>2026/11</th><th>差異</th><th>同比</th></tr></thead>
+          <tbody>
+            <tr><td>保全服務費</td><td>189,000</td><td>189,000</td><td class="dz">0</td><td class="dz">—</td></tr>
+            <tr><td>管理服務費</td><td>116,000</td><td>126,000</td><td class="dn2">+10,000</td><td class="dn2">▲ +8.6%</td></tr>
+            <tr><td>電梯維護費</td><td>12,870</td><td>12,870</td><td class="dz">0</td><td class="dz">—</td></tr>
+            <tr><td>垃圾清運費</td><td>9,450</td><td>10,500</td><td class="dn2">+1,050</td><td class="dn2">▲ +11.1%</td></tr>
+            <tr><td>機電保養費</td><td>4,600</td><td>4,600</td><td class="dz">0</td><td class="dz">—</td></tr>
+            <tr><td>公共電費</td><td>8,416</td><td>4,027</td><td class="dp">−4,389</td><td class="dp">▼ −52.2%</td></tr>
+            <tr><td>公共水費</td><td>2,136</td><td>1,059</td><td class="dp">−1,077</td><td class="dp">▼ −50.4%</td></tr>
+            <tr><td>社區維護</td><td>24,000</td><td>11,000</td><td class="dp">−13,000</td><td class="dp">▼ −54.2%</td></tr>
+            <tr><td>修繕費</td><td>—</td><td>24,500</td><td class="dn2">+24,500</td><td class="dn2">新增</td></tr>
+            <tr><td>電信費</td><td>1,259</td><td>1,027</td><td class="dp">−232</td><td class="dp">▼ −18.4%</td></tr>
+            <tr><td>文具用品</td><td>—</td><td>4,725</td><td class="dn2">+4,725</td><td class="dn2">新增</td></tr>
+            <tr><td>雜項支出</td><td>10,371</td><td>2,126</td><td class="dp">−8,245</td><td class="dp">▼ −79.5%</td></tr>
+            <tr><td>手續費</td><td>420</td><td>420</td><td class="dz">0</td><td class="dz">—</td></tr>
+            <tr><td>機電耗材</td><td>2,700</td><td>1,113</td><td class="dp">−1,587</td><td class="dp">▼ −58.8%</td></tr>
+            <tr><td>維修基金提撥</td><td>60,000</td><td>60,000</td><td class="dz">0</td><td class="dz">—</td></tr>
+            <tr class="tot"><td>支出合計</td><td>441,222</td><td>452,967</td><td class="dn2">+11,745</td><td class="dn2">▲ +2.7%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel mb">
+    <div class="ph">同比視覺化對比</div>
+    <div class="pb"><div class="ch"><canvas id="yoy-bar"></canvas></div></div>
+  </div>
+
+  <div class="sl">說明</div>
+  <div class="panel mb">
+    <div class="pb" style="font-size:var(--fs-text);line-height:var(--lh-loose);color:var(--wg11)">
+      <p>• <strong>去年同期 −16,600 元，本月 −23,486 元（同比 −6,886 元）</strong>：兩年的 11 月都是虧損，也都有非每月發生的支出。去年是社區維護 24,000 元與雜項支出 10,371 元，今年是導水角鐵 24,500 元與發電機電瓶 11,000 元。</p>
+      <p>• <strong>結構性費用每月多 11,050 元</strong>：管理服務費自 2025 年 12 月起每月 +10,000（116,000 → 126,000），垃圾清運費自 2026 年 2 月起 9,450 → 10,500。</p>
+      <p>• <strong>公共電費同比 −52.2%、公共水費同比 −50.4%</strong>：去年 11 月的電費 8,416 元是三筆合計（B1 電信室、B1 與 B3 充電座，計費期間兩個月），今年 11 月只有 B3 充電座一個月，兩者範圍不同，不宜直接比較。水費兩年計費期間相近，由 2,136 元降為 1,059 元。</p>
+      <p>• <strong>收入同比 +1.1%</strong>：核心收入完全相同；增加來自充電樁電費收入 4,490 元（去年 11 月無此筆）與利息 +669 元。</p>
+      <p>• <strong>現金+存款只增加 117,994 元（+1.8%），原因是去年的基期偏高</strong>：去年 11 月底有應付帳款 377,407 元尚未支付，錢還在帳上；今年 11 月底應付帳款為 0。要看一年來的實際累積，業主權益較準確：5,728,177 → 6,337,042 元，增加 608,865 元（+10.6%）。</p>
+      <p>• <strong>維修基金累計 1,740,000 元</strong>：較去年同期 1,020,000 元增加 720,000 元（+70.6%）。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TAB: 資產負債 ══ -->
+<div id="tab-bs" class="tab-content">
+
+  <div class="kpi-row">
+    <div class="kpi-card b">
+      <div class="kpi-title">資產總計</div>
+      <div class="kpi-val">6,511,695</div>
+      <div class="badge nt">≈ +2,133 (+0.03%)</div>
+    </div>
+    <div class="kpi-card g">
+      <div class="kpi-title">流動負債</div>
+      <div class="kpi-val">174,653</div>
+      <div class="badge up">▼ −34,381（預收沖抵）</div>
+    </div>
+    <div class="kpi-card g">
+      <div class="kpi-title">業主權益</div>
+      <div class="kpi-val">6,337,042</div>
+      <div class="badge up">▲ +36,514 (+0.6%)</div>
+    </div>
+    <div class="kpi-card gd">
+      <div class="kpi-title">維修基金累計</div>
+      <div class="kpi-val">1,740,000</div>
+      <div class="badge up">▲ +60,000（月提撥）</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <div class="ph">資產結構 <span class="tag g">2026/11</span></div>
+      <div class="pb">
+        <table>
+          <thead><tr><th>科目</th><th>金額</th><th>比率</th><th>vs 上月</th></tr></thead>
+          <tbody>
+            <tr><td>零用金</td><td>10,000</td><td>0.15%</td><td class="dz">—</td></tr>
+            <tr><td>在途未入帳-智生活</td><td>18,971</td><td>0.29%</td><td class="dz">+9,791</td></tr>
+            <tr><td>應收帳款</td><td>—</td><td>—</td><td class="dp">−3,227</td></tr>
+            <tr><td>銀行存款（活存）</td><td>482,724</td><td>7.41%</td><td class="dz">−4,431</td></tr>
+            <tr><td>　永豐#31219</td><td>311,647</td><td>4.79%</td><td class="dn2">−61,493</td></tr>
+            <tr><td>　永豐#31202(公共)</td><td>123,651</td><td>1.90%</td><td class="dp">+61,063</td></tr>
+            <tr><td>　永豐#33932(充電樁)</td><td>47,426</td><td>0.73%</td><td class="dn2">−4,001</td></tr>
+            <tr><td>定期存款</td><td>6,000,000</td><td>92.14%</td><td class="dz">—</td></tr>
+            <tr><td>　永豐#31219</td><td>1,700,000</td><td>26.11%</td><td class="dz">—</td></tr>
+            <tr><td>　永豐#31202</td><td>4,300,000</td><td>66.04%</td><td class="dz">—</td></tr>
+            <tr class="tot"><td>資產總計</td><td>6,511,695</td><td>100%</td><td class="dz">+2,133</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="ph">負債與業主權益 <span class="tag g">2026/11</span></div>
+      <div class="pb">
+        <table>
+          <thead><tr><th>科目</th><th>金額</th><th>比率</th></tr></thead>
+          <tbody>
+            <tr><td>預收款項</td><td>47,653</td><td>0.73%</td></tr>
+            <tr><td>存入-裝潢保證金</td><td>100,000</td><td>1.54%</td></tr>
+            <tr><td>存入-裝潢清潔費</td><td>24,000</td><td>0.37%</td></tr>
+            <tr><td>存入-機車押金</td><td>3,000</td><td>0.05%</td></tr>
+            <tr class="tot"><td>負債總計</td><td>174,653</td><td>2.68%</td></tr>
+            <tr><td>公共管理基金</td><td>1,920,799</td><td>29.50%</td></tr>
+            <tr><td>維修基金提撥</td><td>1,740,000</td><td>26.72%</td></tr>
+            <tr><td>累積盈虧</td><td>2,699,729</td><td>41.46%</td></tr>
+            <tr><td>本期損益</td><td class="dn2">−23,486</td><td>−0.36%</td></tr>
+            <tr class="tot"><td>業主權益總計</td><td>6,337,042</td><td>97.32%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel mb">
+    <div class="ph">三期資產規模趨勢</div>
+    <div class="pb"><div class="ch-sm"><canvas id="bs-trend"></canvas></div></div>
+  </div>
+
+  <div class="panel mb">
+    <div class="pb" style="font-size:var(--fs-text);line-height:var(--lh-loose);color:var(--wg11)">
+      <p>• <strong>資產總計 6,511,695 元（環比 +2,133）</strong>：本月現金淨流入 5,360 元，扣除應收帳款減少 3,227 元，淨增 2,133 元。</p>
+      <p>• <strong>應收帳款為 0</strong>：上月的 3,227 元已收回，截至 11 月底沒有未繳的管理費。</p>
+      <p>• <strong>營運戶（#31219）活存 311,647 元（環比 −61,493）</strong>：本月提撥 60,000 元到公共基金戶，加上導水角鐵與電瓶兩筆支出。外牆清洗款 285,000 元尚未支付，付款前需先確認這個帳戶的餘額。</p>
+      <p>• <strong>公共基金戶（#31202）活存 +61,063 元</strong>：月提撥 60,000 元＋利息 1,063 元。</p>
+      <p>• <strong>充電樁戶（#33932）−4,001 元</strong>：支付 B3 充電座電費 4,027 元、利息收入 26 元；本月沒有款項轉入這個帳戶。</p>
+      <p>• <strong>在途未入帳-智生活 18,971 元</strong>：月底住戶已繳、平台尚未撥入社區帳戶的款項，屬正常週期性時間差。</p>
+      <p>• <strong>流動負債 174,653 元（環比 −34,381）</strong>：預收款項由 81,834 元降至 47,653 元，按週期沖抵；機車押金減少 200 元。本月無應付帳款。</p>
+      <p>• <strong>業主權益 +36,514 元的組成</strong>：本月損益 −23,486 ＋ 維修基金月提撥 +60,000 ＝ +36,514。累積盈虧 2,699,729 元＝ 9 月期末結轉 2,693,070 ＋ 10 月損益 6,659。</p>
+      <p>• <strong>「現金+存款」口徑說明</strong>：零用金＋在途未入帳＋活存＋定存＝ 6,506,335（期初）＋398,327（現金收入）－392,967（現金支出）＝ 6,511,695 元，與現金收支統計表結算一致（維修基金提撥 60,000 元是兩個社區帳戶之間的轉帳，不計入現金支出）。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TAB: 財務總結 ══ -->
+<div id="tab-summary" class="tab-content">
+
+  <div class="sumbox">
+    <h3>▌ 閱大安・2026年11月財務月報總結</h3>
+    <div class="si"><span class="bul">◆</span>
+      <span><strong>收入表現：</strong>本月總收入 429,481 元，較上月增加 791 元（+0.2%），較去年同期增加 4,859 元（+1.1%）。核心收入（管理費 377,419＋車位清潔費 39,200＋充電樁收入 1,750）合計 418,369 元，佔總收入 97.4%。</span>
+    </div>
+    <div class="si"><span class="bul">◆</span>
+      <span><strong>支出控管：</strong>本月總支出 452,967 元，較上月增加 30,936 元（+7.3%），較去年同期增加 11,745 元（+2.7%）。增加主因是 B4 消防室導水角鐵 24,500 元與發電機電瓶 11,000 元。</span>
+    </div>
+    <div class="si"><span class="bul">◆</span>
+      <span><strong>財務結果：</strong>本月損益 <strong style="color:var(--dn-on-dark)">−23,486 元</strong>；排除上述兩筆後約 +12,014 元（本月無園藝維護費 7,500 元）。期末現金+存款 6,511,695 元，環比 +0.1%、同比 +1.8%。</span>
+    </div>
+    <div class="si"><span class="bul">◆</span>
+      <span><strong>資產負債：</strong>資產總計 6,511,695 元，業主權益 6,337,042 元（佔比 97.32%，同比 +10.6%），負債 174,653 元（2.68%）。應收帳款為 0；維修基金累計 1,740,000 元（同比 +70.6%）。</span>
+    </div>
+    <div class="ok">✓ 整體評估：本月虧損來自兩筆非每月發生的支出，固定收支沒有異常；管理費全數收齊，業主權益較去年同期增加約 61 萬元。</div>
+    <div class="alert">⚠ 注意事項：外牆清洗款 285,000 元（含稅，第五屆第二次管委會決議）尚未入帳：工程於 11 月施作，截至 11 月底款項未支付，帳上也未列應付帳款，因此本月損益與期末餘額都不含這筆。入帳當月會出現大額虧損，屬預定支出。</div>
+  </div>
+
+  <div class="sl">詳細版</div>
+  <div class="grid3">
+    <div class="panel">
+      <div class="ph">環比重點 <span class="tag">MoM</span></div>
+      <div class="pb">
+        <table>
+          <thead><tr><th>指標</th><th>上月</th><th>本月</th><th>變動</th></tr></thead>
+          <tbody>
+            <tr><td>總收入</td><td>428,690</td><td>429,481</td><td class="dz">≈ +0.2%</td></tr>
+            <tr><td>總支出</td><td>422,031</td><td>452,967</td><td class="dn2">▲ +7.3%</td></tr>
+            <tr><td>本期損益</td><td class="dp">+6,659</td><td class="dn2">−23,486</td><td class="dn2">▼ 轉為虧損</td></tr>
+            <tr><td>現金+存款</td><td>6,506,335</td><td>6,511,695</td><td class="dz">≈ +0.1%</td></tr>
+            <tr><td>業主權益</td><td>6,300,528</td><td>6,337,042</td><td class="dp">▲ +0.6%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="ph">同比重點 <span class="tag b">YoY</span></div>
+      <div class="pb">
+        <table>
+          <thead><tr><th>指標</th><th>去年同期</th><th>本月</th><th>同比</th></tr></thead>
+          <tbody>
+            <tr><td>總收入</td><td>424,622</td><td>429,481</td><td class="dp">▲ +1.1%</td></tr>
+            <tr><td>總支出</td><td>441,222</td><td>452,967</td><td class="dn2">▲ +2.7%</td></tr>
+            <tr><td>本期損益</td><td class="dn2">−16,600</td><td class="dn2">−23,486</td><td class="dn2">▼ −6,886</td></tr>
+            <tr><td>現金+存款</td><td>6,393,701</td><td>6,511,695</td><td class="dp">▲ +1.8%</td></tr>
+            <tr><td>業主權益</td><td>5,728,177</td><td>6,337,042</td><td class="dp">▲ +10.6%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="ph">重大項目說明</div>
+      <div class="pb" style="font-size:var(--fs-text);line-height:var(--lh-loose);color:var(--wg11)">
+        <p>① B4 消防室導水角鐵 24,500（修繕費）</p>
+        <p>② 發電機電瓶更換 2 顆 11,000（社區維護）</p>
+        <p>③ 外牆清洗款 285,000 尚未入帳</p>
+        <p>④ 應收帳款 3,227 → 0，全數收回</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sl" style="margin-top:var(--sp-20)">精簡版</div>
+  <div class="panel mb">
+    <div class="pb" style="font-size:var(--fs-body);line-height:var(--lh-loose);color:var(--wg11)">
+      <p>📅 <strong>2026年11月・閱大安 財務摘要</strong></p>
+      <p>• 本月收入：<strong>429,481 元</strong>（管理費 377,419 / 車位清潔費 39,200 / 其他 12,862）</p>
+      <p>• 本月支出：<strong>452,967 元</strong>（保全 189,000 / 管服 126,000 / 維修基金提撥 60,000 / 其他 77,967）</p>
+      <p>• 本月損益：<strong style="color:var(--dn)">−23,486 元</strong>（主因導水角鐵 24,500、發電機電瓶 11,000）</p>
+      <p>• 帳戶現金及存款餘額：<strong>6,511,695 元</strong>（環比 +0.1%，同比 +1.8%）</p>
+      <p>• 維修基金累計：<strong>1,740,000 元</strong>（同比 +70.6%）</p>
+      <p>• 外牆清洗款 285,000 元尚未入帳，不含在以上數字</p>
+    </div>
+  </div>
+
+</div>
+
+</div><!-- /main -->
+
+<script>
+function sw(name){
+  const names=['overview','mom','yoy','bs','summary'];
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',names[i]===name));
+  document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  if(name==='overview')drawOverview();
+  if(name==='mom')drawMoM();
+  if(name==='yoy')drawYoY();
+  if(name==='bs')drawBS();
+}
+Chart.unregister(ChartDataLabels);
+
+const charts={};
+function dc(id){if(charts[id]){charts[id].destroy();delete charts[id];}}
+const FONT='Noto Sans TC';
+const tickCb=v=>(v/10000).toFixed(0)+'萬';
+
+const pieLabel={
+  plugins:[ChartDataLabels],
+  responsive:true,maintainAspectRatio:false,
+  plugins:{
+    legend:{position:'right',labels:{font:{family:FONT,size:10},boxWidth:10}},
+    datalabels:{
+      color:VIZ.onFill,
+      font:{family:FONT,size:10,weight:'600'},
+      formatter:(val,ctx)=>{
+        const total=ctx.chart.data.datasets[0].data.reduce((a,b)=>a+b,0);
+        const pct=(val/total*100);
+        return pct>=4?pct.toFixed(1)+'%':'';
+      },
+      anchor:'center',align:'center',
+      textShadowBlur:4,textShadowColor:'rgba(0,0,0,0.5)' /* design-ok: 圓餅圖數字標籤的描邊陰影，純黑半透明是可讀性技法、不是主題色 */
+    }
+  }
+};
+
+function drawOverview(){
+  // Pie income（6 類；與上月同科目同色）
+  dc('pie-income');
+  charts['pie-income']=new Chart(document.getElementById('pie-income'),{
+    type:'doughnut',
+    plugins:[ChartDataLabels],
+    data:{labels:['管理費收入','車位清潔費','充電樁電費收入','利息收入','機車清潔費','充電樁收入'],
+      datasets:[{data:[377419,39200,4490,3822,2800,1750],
+        backgroundColor:[VIZ.alpha(VIZ.navy,0.85),VIZ.alpha(VIZ.gold,0.85),VIZ.alpha(VIZ.red,0.75),VIZ.alpha(VIZ.purple,0.75),VIZ.alpha(VIZ.token('--wg11'),0.75),VIZ.alpha(VIZ.green,0.85)],borderWidth:1}]},
+    options:pieLabel
+  });
+  // Pie expense（15 類；與上月同科目同色，新科目另配）
+  dc('pie-expense');
+  charts['pie-expense']=new Chart(document.getElementById('pie-expense'),{
+    type:'doughnut',
+    plugins:[ChartDataLabels],
+    data:{labels:['保全服務費','管理服務費','維修基金提撥','修繕費','電梯維護費','社區維護','垃圾清運費','文具用品','機電保養費','公共電費','雜項支出','機電耗材','公共水費','電信費','手續費'],
+      datasets:[{data:[189000,126000,60000,24500,12870,11000,10500,4725,4600,4027,2126,1113,1059,1027,420],
+        backgroundColor:[VIZ.alpha(VIZ.red,0.85),VIZ.alpha(VIZ.red,0.7),VIZ.alpha(VIZ.navy,0.5),VIZ.alpha(VIZ.brown,0.8),VIZ.alpha(VIZ.gold,0.8),VIZ.alpha(VIZ.sky,0.75),VIZ.alpha(VIZ.green,0.7),VIZ.alpha(VIZ.sky,0.4),VIZ.alpha(VIZ.navy,0.7),VIZ.alpha(VIZ.purple,0.65),VIZ.alpha(VIZ.gold,0.45),VIZ.alpha(VIZ.olive,0.6),VIZ.alpha(VIZ.moss,0.6),VIZ.alpha(VIZ.token('--wg11'),0.65),VIZ.alpha(VIZ.token('--wg11'),0.4)],borderWidth:1}]},
+    options:pieLabel
+  });
+  // 3-period bar
+  dc('bar-3period');
+  charts['bar-3period']=new Chart(document.getElementById('bar-3period'),{
+    type:'bar',
+    data:{labels:['2025/11 同期','2026/10 上月','2026/11 本月'],
+      datasets:[
+        {label:'收入',data:[424622,428690,429481],backgroundColor:[VIZ.alpha(VIZ.navy,0.5),VIZ.alpha(VIZ.navy,0.5),VIZ.alpha(VIZ.navy,0.8)],borderColor:VIZ.alpha(VIZ.navy,1),borderWidth:1},
+        {label:'支出',data:[441222,422031,452967],backgroundColor:[VIZ.alpha(VIZ.red,0.4),VIZ.alpha(VIZ.red,0.4),VIZ.alpha(VIZ.red,0.7)],borderColor:VIZ.alpha(VIZ.red,1),borderWidth:1},
+        {label:'盈虧',data:[-16600,6659,-23486],backgroundColor:[VIZ.alpha(VIZ.red,0.4),VIZ.alpha(VIZ.green,0.5),VIZ.alpha(VIZ.red,0.85)],borderColor:VIZ.alpha(VIZ.token('--wg11'),1),borderWidth:1}
+      ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{family:FONT,size:11}}}},
+      scales:{y:{ticks:{font:{family:FONT,size:10},callback:tickCb}}}}
+  });
+  // Cash line
+  dc('line-cash');
+  charts['line-cash']=new Chart(document.getElementById('line-cash'),{
+    type:'line',
+    data:{labels:['2025/11','2026/10','2026/11'],
+      datasets:[{label:'現金+存款',data:[6393701,6506335,6511695],
+        borderColor:VIZ.gold,backgroundColor:VIZ.goldBg,tension:.3,pointRadius:5,fill:true}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{family:FONT,size:11}}}},
+      scales:{y:{ticks:{font:{family:FONT,size:10},callback:tickCb}}}}
+  });
+}
+
+function drawMoM(){
+  dc('mom-bar');
+  charts['mom-bar']=new Chart(document.getElementById('mom-bar'),{
+    type:'bar',
+    data:{labels:['修繕費','社區維護','園藝維護費','公共電費','文具用品','支出合計','盈虧'],
+      datasets:[
+        {label:'2026/10',data:[0,0,7500,5353,168,422031,6659],backgroundColor:VIZ.alpha(VIZ.token('--wg11'),0.4),borderColor:VIZ.alpha(VIZ.token('--wg11'),0.8),borderWidth:1},
+        {label:'2026/11',data:[24500,11000,0,4027,4725,452967,-23486],backgroundColor:VIZ.alpha(VIZ.navy,0.7),borderColor:VIZ.alpha(VIZ.navy,1),borderWidth:1}
+      ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{family:FONT,size:11}}}},
+      scales:{y:{ticks:{font:{family:FONT,size:10},callback:tickCb}}}}
+  });
+}
+
+function drawYoY(){
+  dc('yoy-bar');
+  charts['yoy-bar']=new Chart(document.getElementById('yoy-bar'),{
+    type:'bar',
+    data:{labels:['管理服務費','修繕費','社區維護','雜項支出','公共電費','支出合計','盈虧'],
+      datasets:[
+        {label:'2025/11',data:[116000,0,24000,10371,8416,441222,-16600],backgroundColor:VIZ.alpha(VIZ.gold,0.45),borderColor:VIZ.alpha(VIZ.gold,0.8),borderWidth:1},
+        {label:'2026/11',data:[126000,24500,11000,2126,4027,452967,-23486],backgroundColor:VIZ.alpha(VIZ.navy,0.7),borderColor:VIZ.alpha(VIZ.navy,1),borderWidth:1}
+      ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{family:FONT,size:11}}}},
+      scales:{y:{ticks:{font:{family:FONT,size:10},callback:tickCb}}}}
+  });
+}
+
+function drawBS(){
+  dc('bs-trend');
+  charts['bs-trend']=new Chart(document.getElementById('bs-trend'),{
+    type:'bar',
+    data:{labels:['2025/11 同期','2026/10 上月','2026/11 本月'],
+      datasets:[
+        {label:'資產總計',data:[6393701,6509562,6511695],backgroundColor:[VIZ.alpha(VIZ.navy,0.4),VIZ.alpha(VIZ.navy,0.4),VIZ.alpha(VIZ.navy,0.8)],borderColor:VIZ.alpha(VIZ.navy,1),borderWidth:1},
+        {label:'流動負債',data:[665524,209034,174653],backgroundColor:[VIZ.alpha(VIZ.red,0.4),VIZ.alpha(VIZ.red,0.4),VIZ.alpha(VIZ.red,0.7)],borderColor:VIZ.alpha(VIZ.red,1),borderWidth:1},
+        {type:'line',label:'業主權益',data:[5728177,6300528,6337042],borderColor:VIZ.gold,backgroundColor:'transparent',tension:.3,pointRadius:5}
+      ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{family:FONT,size:11}}}},
+      scales:{y:{ticks:{font:{family:FONT,size:10},callback:tickCb}}}}
+  });
+}
+
+// Init overview on load
+drawOverview();
+</script>
