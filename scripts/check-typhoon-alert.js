@@ -219,9 +219,17 @@ function saveState(state) {
     return;
   }
 
-  // 寫 state 檔（即使無事件也要寫，記錄 lastCheck）
-  saveState(newState);
-  console.log(`💾 typhoon-state.json 已更新（active=${newState.active}）`);
+  // 只有警報狀態（active／activeSince／phenomena）變了才寫檔：只改 lastCheck 會讓
+  // workflow 每天 commit 3 次空轉（2026-12 一個月 66 筆）。要確認排程有沒有在跑，
+  // 看 GitHub Actions 的執行紀錄，不看 lastCheck。
+  const stateChanged = ['active', 'activeSince', 'phenomena']
+    .some(k => (prevState[k] ?? null) !== (newState[k] ?? null));
+  if (stateChanged) {
+    saveState(newState);
+    console.log(`💾 typhoon-state.json 已更新（active=${newState.active}）`);
+  } else {
+    console.log('💾 警報狀態未變，typhoon-state.json 不寫檔');
+  }
 
   // 供 GitHub Actions 後續步驟判斷：有「進入/解除」轉換 → 觸發網站重建
   // （首頁颱風橫條認 typhoon-state 的 active，重建後即時上/下架；2026-07-12 全自動化）

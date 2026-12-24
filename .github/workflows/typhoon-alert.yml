@@ -7,7 +7,7 @@ name: Typhoon Alert (CWA → Google Calendar)
 # 3 次能在 4-12 小時內反應；一天 1 次太慢、4 小時 1 次太敏感（GitHub Actions
 # 也常延遲 51-60 min，多次反而誤差累積）。
 #
-# state file（utility/data/typhoon-state.json）會被自動 commit + push 回 repo，
+# state file（utility/data/typhoon-state.json）只在警報狀態改變時才寫檔並 commit + push 回 repo，
 # 沿用 fetch-weather 的模式。
 
 on:
