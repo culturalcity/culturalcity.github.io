@@ -28,10 +28,16 @@
 //      實際 JSON 結構是「比照 W29」推定的。**第一次真的發低溫特報時（入冬）請驗一次**
 //      detectTaipeiLevel() 是否正確命中，再放心交給它跑。
 //
+// ── 檢查時段與事件日期（2026-12-27 改）──
+//   低溫特報常在前一天 16:30／22:30 發布、有效到隔天，也可能盤中才把臺北納入。
+//   舊版只在 06:00–09:05 檢查、只認「有效至＝今天」的特報，會漏掉
+//   「前一晚已預告」與「白天才發」兩種情況，事後也看不出寒流是何時預告的。
+//   現在：全天每 30 分鐘檢查一次；特報涵蓋的每一天（今天到有效至那天）各建一筆
+//   全天事件；同一天燈色升級就地更新既有事件（比照 heat-poll）。
+//
 // 設定步驟：
 //   1) Apps Script Editor → ⏰ Triggers → Add Trigger:
-//        Function: checkColdAlert / Event source: Time-driven / Day timer / 6am–9am
-//      （或直接跑 setup() 建每 5 分鐘 trigger）
+//      直接跑 setup() 建每 5 分鐘 trigger（程式內再節流成每 30 分鐘做一次事）
 //   2) 第一次執行會要求授權 Calendar / UrlFetch；同意。
 
 // ── 常數 ──────────────────────────────────────────
@@ -98,37 +104,66 @@ function detectTaipeiLevel() {
   var validtoDate = validto.substring(0, 10).replace(/\//g, '-');
   var today = todayTaipei();
 
-  // 只認「涵蓋今日」的特報（比照 heat-poll；避免拿到隔日預測就誤建今天的事件）
-  if (validtoDate !== today) {
-    Logger.log('W28 validto (' + validtoDate + ') != today (' + today + '), skip');
+  // 已過期的特報不理；有效至今天或之後的都算（含前一晚預告隔天的）
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(validtoDate) || validtoDate < today) {
+    Logger.log('W28 validto (' + validtoDate + ') < today (' + today + '), skip');
     return null;
   }
 
   return {
     zh: level.zh, en: level.en, ja: level.ja, num: level.num, color: level.color,
-    content: w28.content || '', issued: w28.issued || '', validto: validto
+    content: w28.content || '', issued: w28.issued || '', validto: validto,
+    validtoDate: validtoDate
   };
 }
 
 // ── Calendar Event ────────────────────────────────
 
-function ensureCalendarEvent(level, today) {
+// 從既有事件標題讀出燈色等級（0=讀不到）
+function titleLevelNum(title) {
+  if (title.indexOf('紅燈') >= 0) return 3;
+  if (title.indexOf('橙燈') >= 0) return 2;
+  if (title.indexOf('黃燈') >= 0) return 1;
+  return 0;
+}
+
+// 'YYYY-MM-DD' 起到 'YYYY-MM-DD' 止（含）的每一天；最多 4 天防呆
+function datesBetween(from, to) {
+  var out = [];
+  var d = new Date(from + 'T00:00:00Z');
+  var end = new Date(to + 'T00:00:00Z');
+  while (d <= end && out.length < 4) {
+    out.push(d.toISOString().substring(0, 10));
+    d = new Date(d.getTime() + 24 * 60 * 60 * 1000);
+  }
+  return out;
+}
+
+function ensureCalendarEvent(level, day, today) {
   var cal = CalendarApp.getCalendarById(CALENDAR_ID);
   if (!cal) { Logger.log('Calendar not found: ' + CALENDAR_ID); return; }
 
-  var date = new Date(today + 'T00:00:00+08:00');
+  var date = new Date(day + 'T00:00:00+08:00');
   var events = cal.getEventsForDay(date);
+  var existing = null;
   for (var i = 0; i < events.length; i++) {
-    if (events[i].getTitle().indexOf(COLD_EVENT_MARKER) >= 0) {
-      Logger.log('Calendar event exists: ' + events[i].getTitle());
-      return;
-    }
+    if (events[i].getTitle().indexOf(COLD_EVENT_MARKER) >= 0) { existing = events[i]; break; }
+  }
+
+  // 既有事件燈色 >= 新燈色 → 不動；比較低 → 就地升級
+  var oldNum = existing ? titleLevelNum(existing.getTitle()) : 0;
+  if (existing && oldNum >= Number(level.num)) {
+    Logger.log(day + ' event exists: ' + existing.getTitle());
+    return;
   }
 
   // 待辦字面＝明確動作（總幹事一看就能照做），與高溫對稱
   var title = '❄️ 臺北' + level.zh + '燈・貼' + level.zh + '燈低溫圖卡到公告群組＋關心獨居長輩';
+  var lead = (day === today)
+    ? '中央氣象署今日臺北市發布低溫特報・' + level.zh + '色燈號。'
+    : '中央氣象署已預告：' + day.substring(5).replace('-', '/') + ' 臺北市低溫特報・' + level.zh + '色燈號（' + today.substring(5).replace('-', '/') + ' 先發布）。';
   var desc =
-    '中央氣象署今日臺北市發布低溫特報・' + level.zh + '色燈號。\n\n' +
+    lead + '\n\n' +
     '【請總幹事處理】\n' +
     '1. 到住戶公告群組張貼「' + level.zh + '燈・低溫提醒」圖卡\n' +
     '   圖卡位置 → Drive：公告圖卡 / 低溫提醒\n' +
@@ -140,20 +175,28 @@ function ensureCalendarEvent(level, today) {
     '--- CWA 原文 ---\n' + level.content + '\n\n' +
     '📌 由 Apps Script cold-poll 自動建立';
 
-  var event = cal.createAllDayEvent(title, date, { description: desc });
-  if (CalendarApp.EventColor[level.color]) {
-    event.setColor(CalendarApp.EventColor[level.color]);
+  var LEVEL_ZH = { 1: '黃', 2: '橙', 3: '紅' };
+  var event;
+  if (existing) {
+    desc += '\n📌 燈色升級自動更新（' + (LEVEL_ZH[oldNum] || '?') + '燈→' + level.zh + '燈）';
+    existing.setTitle(title);
+    existing.setDescription(desc);
+    event = existing;
+    Logger.log(day + ' upgraded: ' + title);
+  } else {
+    event = cal.createAllDayEvent(title, date, { description: desc });
+    Logger.log(day + ' created: ' + title);
   }
-  Logger.log('Created: ' + title);
+  if (CalendarApp.EventColor[level.color]) event.setColor(CalendarApp.EventColor[level.color]);
 }
 
 // ── 主函數（trigger 呼叫） ────────────────────────
 
 function checkColdAlert() {
-  // 低溫特報常於前一日傍晚或當日清晨發布；早上 window 抓「今日燈號」最穩。
+  // 全天檢查，trigger 每 5 分鐘一班，只在每小時 :00–:04、:30–:34 那班做事
+  //（＝每 30 分鐘一次；CWA 約 04:30／10:30／16:30／22:30 更新，最慢半小時內抓到）
   var hm = taipeiHourMin();
-  var inWindow = (hm.h >= 6 && hm.h <= 8) || (hm.h === 9 && hm.m <= 5);
-  if (!inWindow) return;
+  if (hm.m % 30 >= 5) return;
 
   var today = todayTaipei();
   Logger.log('checkColdAlert: ' + today + ' ' + hm.h + ':' + hm.m);
@@ -171,8 +214,9 @@ function checkColdAlert() {
     return;
   }
 
-  Logger.log('Detected: Taipei 低溫 ' + level.zh + ' level');
-  ensureCalendarEvent(level, today);
+  Logger.log('Detected: Taipei 低溫 ' + level.zh + ' level, validto ' + level.validto);
+  var days = datesBetween(today, level.validtoDate);
+  for (var k = 0; k < days.length; k++) ensureCalendarEvent(level, days[k], today);
 }
 
 // ── Setup（跑一次即可） ───────────────────────────
