@@ -176,8 +176,7 @@
         null,
         null,
         null
-      ],
-      "backgroundColor": "rgba(105,100,96,0.65)"
+      ]
     }
   ],
   "_comment": "年度系列色不存在本檔：由 src/utility/index.html 的 seriesColor() 從 global.css 資料視覺化色盤指派（2026-09-22）。新增年度只加資料，不要加 backgroundColor。"
