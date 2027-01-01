@@ -389,8 +389,7 @@ async function updateWaterChart(info) {
       label: `${adYear - 1911}年（${adYear}）`,
       data: new Array(chart.periods.length).fill(null),
       tonnes: new Array(chart.periods.length).fill(null),
-      usagePeriods: new Array(chart.periods.length).fill(null),
-      backgroundColor: 'rgba(105,100,96,0.65)'
+      usagePeriods: new Array(chart.periods.length).fill(null)
     };
     chart.datasets.push(ds);
   }
@@ -421,8 +420,7 @@ async function updateTelecomChart(info) {
       label: `${adYear - 1911}年（${adYear}）`,
       phone: new Array(12).fill(null),
       mobile: new Array(12).fill(null),
-      total: new Array(12).fill(null),
-      backgroundColor: 'rgba(105,100,96,0.65)'
+      total: new Array(12).fill(null)
     };
     chart.datasets.push(ds);
   }
